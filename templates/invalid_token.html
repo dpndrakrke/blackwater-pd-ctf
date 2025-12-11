@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+  <h2>⚠️ INVALID SESSION</h2>
+  <p>The provided authentication token is invalid or corrupted.</p>
+  <p>This may indicate an attempt to tamper with system credentials.</p>
+  <div style="margin-top: 20px; padding: 15px; background: #2a1a1a; border-left: 3px solid var(--danger);">
+    <strong>Security Protocol:</strong> Contact IT Support if this persists. Unauthorized token manipulation is a felony under Section 12.7 of the Blackwater PD Code.
+  </div>
+  <a href="/login" class="btn" style="margin-top: 15px;">Log In Again</a>
+</div>
+{% endblock %}

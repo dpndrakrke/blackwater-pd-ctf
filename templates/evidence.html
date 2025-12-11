@@ -1,0 +1,53 @@
+<!-- templates/evidence.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+  <h2>🗄️ Evidence Locker</h2>
+  
+  {% if role == 'chief' %}
+    <p><strong>Welcome, Chief.</strong> Full evidence access granted.</p>
+  {% elif role == 'detective' %}
+    <p><strong>Welcome, Detective.</strong> Standard evidence access granted.</p>
+  {% else %}
+    <p><strong>Welcome, Officer.</strong> Basic evidence access granted.</p>
+  {% endif %}
+
+  {% for case in cases %}
+    <div style="margin: 15px 0; padding: 12px; background: #14253d; border-radius: 4px;">
+      <strong>Case #{{ case.id }}: {{ case.title }}</strong>
+      <span style="float: right; color: {% if case.status == 'SEALED' %}#ff4d4d{% else %}#ffcc00{% endif %};">
+        ({{ case.status }})
+      </span>
+      <div style="clear: both; margin-top: 8px; font-size: 0.95rem;">
+        {% if case.id == "001" %}
+          {% if role == "chief" %}
+            <em>⚠️ Sealed by Chief Commander Vance. Full decryption approved.</em>
+          {% elif role == "detective" %}
+            <em>⚠️ Sealed by Chief Commander Vance. Access restricted to Chief-level personnel.</em>
+          {% else %}
+            <em>[CLASSIFIED – INSUFFICIENT CLEARANCE]</em>
+          {% endif %}
+        {% elif case.id == "112" %}
+          <em>Bicycle frame recovered. Serial # matches owner report.</em>
+        {% elif case.id == "209" %}
+          <em>Spray paint residue analyzed. Matched to suspect’s jacket.</em>
+        {% elif case.id == "305" %}
+          <em>CCTV footage enhanced. Subject ID pending.</em>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+
+  <div style="margin-top: 20px; padding: 12px; background: #2a1a1a; border-left: 3px solid var(--accent);">
+    <strong>🔒 Chain of Custody:</strong> All evidence is logged under Internal Affairs Protocol 7.
+  </div>
+
+  {% if role != 'chief' and role != 'detective' %}
+    <div style="margin-top: 15px; padding: 10px; background: #2a1a1a; border-left: 3px solid var(--danger);">
+      <strong>System Alert:</strong> All digital access tokens are signed using the official department motto. 
+      Upgrade your clearance to view sealed case files.
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

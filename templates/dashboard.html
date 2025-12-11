@@ -1,0 +1,34 @@
+<!-- templates/dashboard.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<h1>👮‍♂️ Officer Dashboard</h1>
+
+<div class="card">
+  <h3>Assigned Cases</h3>
+  {% for case in cases %}
+    <div style="margin: 10px 0; padding: 10px; background: #14253d; border-radius: 4px;">
+      <strong>Case #{{ case.id }}:</strong> {{ case.title }} 
+      <span style="float: right; color: #ffcc00;">({{ case.status }})</span>
+    </div>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <h3>Internal Resources</h3>
+  <p><a href="/evidence" class="btn">Evidence Locker</a> <em>(Detective+ Access)</em></p>
+  <p>
+    <a href="/admin/case/001" class="btn">Case #001: Operation Silent Shadow</a> 🔒  
+    <em style="color: var(--danger); font-size: 0.85rem; display: block; margin-top: 4px;">
+      (Chief-Level Authorization Required)
+    </em>
+  </p>
+  
+  <div style="margin-top: 15px; padding: 10px; background: #2a1a1a; border-left: 3px solid var(--accent); font-size: 0.9rem;">
+    <strong>🔒 System Notice:</strong>  
+    All digital credentials are validated using the official department motto.  
+    Unauthorized access attempts are logged.
+  </div>
+</div>
+
+{% endblock %}

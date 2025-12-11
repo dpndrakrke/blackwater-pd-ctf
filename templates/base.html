@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blackwater PD - Internal Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="{{ url_for('static', filename='img/badge-logo.png') }}" alt="Badge">
+      Blackwater Police Department
+    </div>
+    {% if user %}
+      <div class="user-info">Logged in as: <strong>{{ user }}</strong> ({{ role }})</div>
+    {% endif %}
+  </header>
+
+  <div class="container">
+    {% block content %}{% endblock %}
+  </div>
+
+  <footer>
+    <p>Internal Use Only • All activity is logged and monitored</p>
+    <p>v2.1 • <em>"Serve And Protect 2025"</em></p>
+  </footer>
+</body>
+</html>

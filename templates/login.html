@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 50px auto;">
+  <h2>🔐 Internal Portal Access</h2>
+  <p>Please authenticate with your official badge ID.</p>
+  <form method="POST" action="/login" style="margin-top: 20px;">
+    <input type="text" 
+           name="badge_id" 
+           placeholder="Enter Badge ID (e.g., officer_77, detective_05)" 
+           required
+           style="width: 100%; padding: 10px; margin: 10px 0; background: #0f2540; border: 1px solid #444; color: white;">
+    <button type="submit" class="btn">Log In</button>
+  </form>
+  <p style="font-size: 0.85rem; margin-top: 15px; color: #aaa;">
+    Note: Civilian access is prohibited. Unauthorized entry is a felony.
+  </p>
+</div>
+{% endblock %}

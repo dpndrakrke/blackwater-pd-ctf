@@ -1,0 +1,25 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+  <h2>🔒 ACCESS DENIED</h2>
+  
+  <p style="color: var(--danger);">
+    Your current clearance level (<strong>{{ current_role }}</strong>) is insufficient to access this resource.
+  </p>
+  <p><strong>Required Clearance:</strong> {{ required_role | upper }}</p>
+
+
+  <div style="margin-top: 20px; padding: 10px; background: #14253d; border-radius: 4px;">
+    <strong>Case #001 Status:</strong> Sealed by Chief Commander Vance.<br>
+    <em>“No further action until full audit completed.”</em>
+  </div>
+
+  <div style="margin-top: 20px; padding: 15px; background: #2a1a1a; border-left: 3px solid var(--danger);">
+    <strong>Security Notice:</strong> All unauthorized access attempts are logged and reported to Internal Affairs.
+  </div>
+
+  <a href="/dashboard" class="btn" style="margin-top: 15px;">Return to Dashboard</a>
+</div>
+{% endblock %}
